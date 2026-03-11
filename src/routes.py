@@ -14,9 +14,14 @@ def init_routes(app):
             "mensagem": "API - OK; Docker - Up",
         }), 200)
 
+    #@app.route('/user', methods=['POST'])
+    #def register_user():
+        #return UserController.register_user()
+    
     @app.route('/user', methods=['POST'])
     def register_user():
-        return UserController.register_user()
+        controller = UserController()
+        return controller.register_user()
     
     @app.route("/api/auth/login", methods=["POST"])
     def login():
@@ -41,14 +46,3 @@ def init_routes(app):
 
 
 
-    # app.add_url_rule(
-    #     "/api/auth/login",
-    #     view_func=AuthController.login,
-    #     methods=["POST"]
-    # )
-
-    # app.add_url_rule(
-    #     "/api/auth/refresh",
-    #     view_func=AuthController.refresh,
-    #     methods=["POST"]
-    # )

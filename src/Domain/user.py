@@ -1,7 +1,7 @@
 class UserDomain:
-    def __init__(self, id, nome, email, celular, password_hash, status):
+    def __init__(self, id, name, email, celular, password_hash, status):
         self.id = id
-        self.nome = nome
+        self.name = name
         self.email = email
         self.celular = celular
         self.password_hash = password_hash

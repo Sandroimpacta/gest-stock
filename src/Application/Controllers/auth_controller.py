@@ -44,7 +44,7 @@ class AuthController:
 
         token = AuthService.login(
             data["email"],
-            data["senha"]
+            data["password"]
         )
 
         if not token:

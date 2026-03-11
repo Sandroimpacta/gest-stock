@@ -1,4 +1,3 @@
-
 import bcrypt
 import random
 
@@ -10,17 +9,18 @@ from src.Infrastructure.http.whats_app import TwilioService
 
 class UserService:
     @staticmethod
-    def create_user(name, cnpj, email, celular, password, status):  
+    def create_user(name, cnpj, email, celular, password, status="INATIVO"):
 
-        # criptografar senha
+        # Criptografar senha
         password_hash = bcrypt.hashpw(
             password.encode("utf-8"),
             bcrypt.gensalt()
         ).decode("utf-8")
 
-        # gerar código 4 dígitos
-        codigo = str(random.randint(1000, 9999)) # Criar uma funcao que gera 4 numeros ramdom     
+        # Gerar código 4 dígitos
+        codigo = str(random.randint(1000, 9999))
 
+        # Criar usuário no banco
         user = User(
             name=name, 
             cnpj=cnpj,
@@ -28,13 +28,19 @@ class UserService:
             celular=celular,
             password=password_hash, 
             codigo=codigo,
-            status="INATIVO"
-           )       
-         
+            status=status
+        )
+
         db.session.add(user)
-        db.session.commit()    
-        TwilioService.whats_app(codigo) 
-          
+        db.session.commit()
+
+        # Enviar código via WhatsApp
+        twilio = TwilioService()
+        twilio.send_whatsapp(
+            phone=celular,
+            message=f"Seu código de ativação é: {codigo}"
+        )
+
         return UserDomain(
             user.id, 
             user.name, 
@@ -49,20 +55,14 @@ class UserService:
     @staticmethod
     def activate_user(celular, codigo):
 
-        user = User.query.filter_by(
-            celular=celular
-        ).first()
+        user = User.query.filter_by(celular=celular).first()
 
         if not user:
             return None
 
         if user.codigo == codigo:
-
             user.status = "ATIVO"
-
             db.session.commit()
-
             return user
 
         return None
-    
