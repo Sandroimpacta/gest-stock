@@ -3,8 +3,12 @@ class User(db.Model):
     __tablename__ = 'users'
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
+    cnpj = db.Column(db.String(20), nullable=False)
     email = db.Column(db.String(100), unique=True, nullable=False)
-    password = db.Column(db.String(100), nullable=False)
+    celular = db.Column(db.String(20))
+    password = db.Column(db.String(255), nullable=False)
+    codigo = db.Column(db.String(4))
+    status = db.Column(db.String(20), default="INATIVO")
 
     def to_dict(self):
         return {

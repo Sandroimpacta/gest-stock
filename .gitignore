@@ -1,15 +1,55 @@
-# Byte-compiled / optimized / DLL files
+# # Byte-compiled / optimized / DLL files
+# __pycache__/
+# *.py[cod]
+# *$py.class
+# *$twilio_config.py
+
+# # Virtual environment
+# venv/
+# env/
+# .env
+
+
+# # SQLite database
+# *.db
+
+# # IDE
+# .vscode/
+# .idea/
+
+# # OS
+# .DS_Store
+
+
+
+
+# =============================================
+
+
+# ✅ .gitignore recomendado para seu projeto Python
+
+# Sugestão melhor:
+
+
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Virtual environment
+# Virtual Environment
 venv/
 env/
+.venv/
+
+# Environment variables
 .env
 
-# SQLite database
+# Database
 *.db
+*.sqlite3
+
+# Twilio config
+src/config/twilio_config.py
 
 # IDE
 .vscode/
@@ -17,3 +57,4 @@ env/
 
 # OS
 .DS_Store
+Thumbs.db
